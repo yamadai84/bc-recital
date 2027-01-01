@@ -237,6 +237,7 @@ function renderVenue(d, area) {
   <section id="ticket">
     <div class="inner">
       <h2>観覧チケット</h2>
+      ${v['チケット準備中の案内'] ? `<div class="empty-box pre">${esc(v['チケット準備中の案内'])}</div>` : `
       <div class="rich">${rich(v['チケット案内'])}</div>
       ${v['販売の見出し'] ? `<p class="sale-title">${esc(v['販売の見出し'])}</p>` : ''}
       ${ticketBtns}
@@ -253,7 +254,7 @@ function renderVenue(d, area) {
         ${row('決済方法', rich(v['決済方法']))}
       </table>
       ${ticketBtns}
-      ${v['次の販売の見出し'] ? `<p class="sale-title next">${esc(v['次の販売の見出し'])}</p><div class="rich">${rich(v['次の販売の案内']) || val('')}</div>` : ''}
+      ${v['次の販売の見出し'] ? `<p class="sale-title next">${esc(v['次の販売の見出し'])}</p><div class="rich">${rich(v['次の販売の案内']) || val('')}</div>` : ''}`}
     </div>
   </section>
 
