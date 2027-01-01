@@ -225,3 +225,31 @@ h2::before { content:""; position:absolute; left:24px; top:50%; width:13px; heig
 .other-venue a.kanto { border-color:var(--kanto); }
 .other-venue a.kyushu { border-color:var(--kyushu); }
 .other-venue a.contact-link { border-color:var(--navy); }
+
+/* チケット欄の長い案内文 */
+.rich p { margin:0 0 6px; }
+.rich p:last-child { margin-bottom:0; }
+.rich .kome, .rich .dot { position:relative; padding-left:1.3em; }
+.rich .kome { font-size:13.5px; color:var(--muted); line-height:1.75; }
+.rich .kome::before { content:"※"; position:absolute; left:0; }
+.rich .dot::before { content:"・"; position:absolute; left:0; }
+.rich p:not(.kome) + .kome { margin-top:12px; }
+.rich .red { color:#d0111b; font-weight:700; }
+.rich.lead p:first-child { font-size:20px; font-weight:900; line-height:1.5; }
+.sale-title { margin:32px 0 0; padding:12px 20px; border-radius:16px; background:var(--area-soft); color:var(--area-text); font-size:18px; font-weight:900; line-height:1.5; }
+.sale-title.next { margin:44px 0 14px; }
+.ticket-meta { margin-top:12px; }
+.ticket-meta > tbody > tr > th, .ticket-meta > tbody > tr > td { padding:22px 4px; }
+.ticket-meta > tbody > tr > th { width:170px; font-size:16px; font-weight:700; color:var(--text); }
+.ticket-meta > tbody > tr > th small { display:block; font-size:12px; font-weight:500; color:var(--muted); }
+.ticket-meta .price { max-width:520px; margin-bottom:14px; }
+.ticket-meta .price th, .ticket-meta .price td { width:50%; padding:12px 16px; font-size:15px; color:var(--text); }
+.ticket-meta .price th { font-weight:700; }
+@media (max-width:860px) {
+  .ticket-meta > tbody > tr > th, .ticket-meta > tbody > tr > td { display:block; width:auto; }
+  .ticket-meta > tbody > tr > th { border-bottom:0; padding:18px 0 6px; color:var(--area-text); }
+  .ticket-meta > tbody > tr > td { padding:0 0 18px; }
+  .ticket-meta .price th, .ticket-meta .price td { padding:12px; font-size:14px; }
+  .sale-title { font-size:16px; padding:10px 16px; }
+  .rich.lead p:first-child { font-size:18px; }
+}

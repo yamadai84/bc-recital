@@ -23,6 +23,16 @@ function linkBtn(url, label, cls = 'line', empty = TBD) {
 function lines(s) {
   return String(s || '').split('\n').map((x) => x.replace(/^[\s・⚫︎●◯○■-]+/, '').trim()).filter(Boolean);
 }
+// 複数行の文章：行の頭が「※」なら小さい注意書き、「・」なら箇条書き、「！」なら赤文字にする。
+// 注意書きは読みやすいように文ごとに改行する
+function rich(s) {
+  return String(s || '').split('\n').map((x) => x.trim()).filter(Boolean).map((x) => {
+    const red = x[0] === '！';
+    const m = /^([※・]?)\s*(.*)$/.exec(red ? x.slice(1).trim() : x);
+    const cls = [{ '※': 'kome', '・': 'dot' }[m[1]], red && 'red'].filter(Boolean).join(' ');
+    return `<p class="${cls}">${esc(m[2]).replace(/。(?=[^）」])/g, '。<br>')}</p>`;
+  }).join('');
+}
 // 「共通」とその会場の行だけを取り出す
 function forArea(rows, area) {
   const city = AREAS[area].city;
@@ -140,6 +150,8 @@ function setupLightbox(photos) {
 
 // ───── 会場ページ ─────
 function renderVenue(d, area) {
+  const row = (name, html, cls = '', sub = '') =>
+    `<tr><th>${name}${sub ? `<small>${esc(sub)}</small>` : ''}</th><td class="rich ${cls}">${html || val('')}</td></tr>`;
   const v = d.venues[area];
   const other = area === 'kanto' ? 'kyushu' : 'kanto';
   const o = d.venues[other];
@@ -219,22 +231,25 @@ function renderVenue(d, area) {
   <section id="ticket">
     <div class="inner">
       <h2>観覧チケット</h2>
-      ${v['チケット案内'] ? `<p class="pre">${esc(v['チケット案内'])}</p>` : ''}
-      <h3>販売価格</h3>
-      ${prices.length
-        ? `<table class="price">${prices.map((r) => `<tr><th style="width:45%">${esc(r['区分'])}</th><td>${val(r['料金'])}</td></tr>`).join('')}</table>`
-        : `<div class="empty-box">未定</div>`}
-      ${v['料金の注意'] ? `<p class="note pre">${esc(v['料金の注意'])}</p>` : ''}
+      <div class="rich">${rich(v['チケット案内'])}</div>
+      ${v['販売の見出し'] ? `<p class="sale-title">${esc(v['販売の見出し'])}</p>` : ''}
       <table class="ticket-meta">
-        <tr><th>販売期間</th><td>${val(v['販売期間'])}</td></tr>
-        <tr><th>販売枚数</th><td>${val(v['販売枚数'])}</td></tr>
-        <tr><th>座席について</th><td class="pre">${val(v['座席について'])}</td></tr>
-        <tr><th>決済方法</th><td class="pre">${val(v['決済方法'])}</td></tr>
+        ${row('販売期間', rich(v['販売期間']), 'lead')}
+        ${row('販売価格', `
+          ${prices.length
+            ? `<table class="price">${prices.map((r) => `<tr><th>${esc(r['区分'])}</th><td>${val(r['料金'])}</td></tr>`).join('')}</table>`
+            : val('')}
+          ${rich(v['料金の注意'])}`, '', v['販売価格の補足'])}
+        ${row('販売枚数', rich(v['販売枚数']), 'lead')}
+        ${row('座席について', rich(v['座席について']))}
+        ${v['エリアの配置'] ? row('エリアの配置', rich(v['エリアの配置'])) : ''}
+        ${row('決済方法', rich(v['決済方法']))}
       </table>
       <div class="actions" style="display:flex;flex-wrap:wrap;gap:10px">
-        ${linkBtn(v['チケット購入URL'], '一般チケット販売ページ', 'area', v['販売開始の案内'] || TBD)}
+        ${linkBtn(v['チケット購入URL'], 'チケット購入ページ', 'area', v['販売開始の案内'] || TBD)}
         ${linkBtn(v['座席表URL'], '座席表')}
       </div>
+      ${v['次の販売の見出し'] ? `<p class="sale-title next">${esc(v['次の販売の見出し'])}</p><div class="rich">${rich(v['次の販売の案内']) || val('')}</div>` : ''}
     </div>
   </section>
 
