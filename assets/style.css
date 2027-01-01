@@ -253,3 +253,22 @@ h2::before { content:""; position:absolute; left:24px; top:50%; width:13px; heig
   .sale-title { font-size:16px; padding:10px 16px; }
   .rich.lead p:first-child { font-size:18px; }
 }
+
+/* ───── ボタンを少し目立たせる ───── */
+.btn { font-size:16px; padding:13px 28px; border-width:2px; box-shadow:0 3px 8px rgba(20,30,80,.16); }
+.btn.line { color:var(--area-text, var(--navy)); border-color:var(--area-text, var(--navy)); }
+.btn.line:hover { background:var(--area-soft, var(--gray)); border-color:var(--area-text, var(--navy)); }
+.btn.off { font-size:14px; box-shadow:none; }
+.page-head .actions { gap:12px; }
+.ticket-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:14px; margin:24px 0; }
+.ticket-actions .btn { min-width:280px; font-size:17px; padding-top:15px; padding-bottom:15px; }
+.ticket-actions .btn.off { font-size:15px; }
+@media (max-width:860px) {
+  .page-head .actions { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); }
+  .page-head .actions .btn { padding-left:8px; padding-right:8px; font-size:15px; }
+  .page-head .actions .btn.area { grid-column:1 / -1; font-size:17px; }
+  .ticket-actions .btn { width:100%; min-width:0; }
+}
+@media (max-width:420px) {
+  .venue-box .btn { padding:11px 4px; font-size:13.5px; }
+}

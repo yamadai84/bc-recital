@@ -162,6 +162,12 @@ function renderVenue(d, area) {
   const vid = youtubeId(v['動画URL']);
   const s = d.settings;
 
+  // チケット欄のボタン（長い表の前と後ろの両方に置く）
+  const ticketBtns = `<div class="ticket-actions">
+        ${linkBtn(v['チケット購入URL'], 'チケット購入ページ', 'area', v['販売開始の案内'] || TBD)}
+        ${linkBtn(v['座席表URL'], '座席表')}
+      </div>`;
+
   document.title = `${v['発表会名']}｜${s['イベント名'] || 'Be Color 発表会'}`;
 
   document.getElementById('main').innerHTML = `
@@ -233,6 +239,7 @@ function renderVenue(d, area) {
       <h2>観覧チケット</h2>
       <div class="rich">${rich(v['チケット案内'])}</div>
       ${v['販売の見出し'] ? `<p class="sale-title">${esc(v['販売の見出し'])}</p>` : ''}
+      ${ticketBtns}
       <table class="ticket-meta">
         ${row('販売期間', rich(v['販売期間']), 'lead')}
         ${row('販売価格', `
@@ -245,10 +252,7 @@ function renderVenue(d, area) {
         ${v['エリアの配置'] ? row('エリアの配置', rich(v['エリアの配置'])) : ''}
         ${row('決済方法', rich(v['決済方法']))}
       </table>
-      <div class="actions" style="display:flex;flex-wrap:wrap;gap:10px">
-        ${linkBtn(v['チケット購入URL'], 'チケット購入ページ', 'area', v['販売開始の案内'] || TBD)}
-        ${linkBtn(v['座席表URL'], '座席表')}
-      </div>
+      ${ticketBtns}
       ${v['次の販売の見出し'] ? `<p class="sale-title next">${esc(v['次の販売の見出し'])}</p><div class="rich">${rich(v['次の販売の案内']) || val('')}</div>` : ''}
     </div>
   </section>
