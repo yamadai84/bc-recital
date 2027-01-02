@@ -275,14 +275,14 @@ h2::before { content:""; position:absolute; left:24px; top:50%; width:13px; heig
 
 /* ───── ボタンや枠の文字を上下の真ん中に ─────
    M PLUS 2 は文字が少し下寄りなので、実際の表示を測って --up の分だけ上げる。
-   ずれ方は文字の大きさで変わる（13・15px はそのまま、14・16・17px は 1px 上げる） */
+   ずれ方は文字の大きさで変わる（13px は 0.5px、15px はそのまま、14・16・17px は 1px 上げる） */
 .btn, .venue-box .btn, .menu-btn, .tag, .area-badge, .lightbox .bar button {
   line-height:var(--lh); padding-top:calc(var(--py) - var(--up)); padding-bottom:calc(var(--py) + var(--up)); }
 .btn { --lh:24px; --up:1px; }
 .ticket-actions .btn.off { --up:0px; }
-.menu-btn { --lh:22px; --py:7px; --up:0px; }
-.tag { --lh:20px; --py:2px; --up:0px; }
-.area-badge { --lh:22px; --py:3px; --up:0px; }
+.menu-btn { --lh:22px; --py:7px; --up:.5px; }
+.tag { --lh:20px; --py:2px; --up:.5px; }
+.area-badge { --lh:22px; --py:3px; --up:.5px; }
 .lightbox .bar button { --lh:22px; --py:8px; --up:1px; }
 .sale-title { padding-top:11px; padding-bottom:13px; }
 .contact div, .empty-box { padding-top:21px; padding-bottom:23px; }
@@ -299,4 +299,7 @@ h2::before { content:""; position:absolute; left:24px; top:50%; width:13px; heig
 }
 @media (max-width:420px) {
   .venue-box .btn { --up:.5px; }
+}
+@media (max-width:860px) {
+  .gnav.open a { line-height:24px; padding-top:10.5px; padding-bottom:11.5px; }
 }
