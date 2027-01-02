@@ -256,6 +256,7 @@ function renderVenue(d, area) {
         ${row('座席について', rich(v['座席について']))}
         ${v['エリアの配置'] ? row('エリアの配置', rich(v['エリアの配置'])) : ''}
         ${row('決済方法', rich(v['決済方法']))}
+        ${v['チケットの注意事項'] ? row('注意事項', rich(v['チケットの注意事項'])) : ''}
       </table>
       ${ticketBtns}
       ${v['次の販売の見出し'] ? `<p class="sale-title next">${esc(v['次の販売の見出し'])}</p><div class="rich">${rich(v['次の販売の案内']) || val('')}</div>` : ''}`}
