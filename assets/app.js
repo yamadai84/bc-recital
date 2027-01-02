@@ -267,7 +267,6 @@ function renderVenue(d, area) {
           <h3 style="margin-top:0">${val(v['会場名'])}</h3>
           ${v['住所'] ? `<p>${esc(v['住所'])}</p>` : ''}
           ${v['アクセス案内'] ? `<p class="pre">${esc(v['アクセス案内'])}</p>` : ''}
-          ${linkBtn(v['会場URL'], '会場の公式サイト')}
         </div>
       </div>
     </div>
