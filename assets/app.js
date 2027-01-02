@@ -12,6 +12,10 @@ function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 // 空なら「未定」
+// 会場名は、空白で区切った言葉の途中で改行しないようにする
+function placeName(x) {
+  return x ? String(x).split(/[ 　]+/).map((w) => `<span style="display:inline-block">${esc(w)}</span>`).join(' ') : val(x);
+}
 function val(s, empty = TBD) {
   return s ? esc(s) : `<span class="tbd">${esc(empty)}</span>`;
 }
@@ -59,7 +63,7 @@ function renderTop(d) {
       <div class="venue-box ${c}">
         <span><span class="tag ${c}">${esc(v['発表会名'])}</span></span>
         <p class="date">${val(v['開催日'])}</p>
-        <p class="place">${val(v['会場名'])}</p>
+        <p class="place">${placeName(v['会場名'])}</p>
         <a class="btn ${c} block" href="${area}/">${esc(v['発表会名'])}のページへ</a>
       </div>`;
   };
@@ -177,7 +181,7 @@ function renderVenue(d, area) {
         <p class="crumb"><a href="../">${esc(s['イベント名'])}</a> ／ ${esc(v['発表会名'])}</p>
         <h1>${esc(v['発表会名'])}</h1>
         <p class="date">${val(v['開催日'])}</p>
-        <p class="place">${val(v['会場名'])}</p>
+        <p class="place">${placeName(v['会場名'])}</p>
         <div class="actions">
           <a class="btn area" href="#ticket">チケット</a>
           <a class="btn line" href="#timetable">タイムテーブル</a>
@@ -202,7 +206,7 @@ function renderVenue(d, area) {
         <tr><th>開催日</th><td><strong>${val(v['開催日'])}</strong></td></tr>
         <tr><th>開場／開演</th><td>${v['開場'] || v['開演'] ? `${val(v['開場'])}／${val(v['開演'])}` : val('')}</td></tr>
         <tr><th>終演予定</th><td>${val(v['終演予定'])}</td></tr>
-        <tr><th>会場</th><td>${val(v['会場名'])}${v['住所'] ? `<br><span class="note">${esc(v['住所'])}</span>` : ''}</td></tr>
+        <tr><th>会場</th><td>${placeName(v['会場名'])}${v['住所'] ? `<br><span class="note">${esc(v['住所'])}</span>` : ''}</td></tr>
         <tr><th>主催</th><td>${esc(s['主催'] || 'ダブルダッチスクール Be Color')}</td></tr>
       </table>
       <p style="margin-top:16px">${linkBtn(v['発表会概要URL'], '発表会 概要（資料）')}</p>
@@ -264,7 +268,7 @@ function renderVenue(d, area) {
       <div class="two-col">
         ${v['地図の検索ワード'] ? `<iframe class="map" loading="lazy" title="地図" src="https://maps.google.com/maps?q=${encodeURIComponent(v['地図の検索ワード'])}&output=embed"></iframe>` : `<div class="empty-box">未定</div>`}
         <div>
-          <h3 style="margin-top:0">${val(v['会場名'])}</h3>
+          <h3 style="margin-top:0">${placeName(v['会場名'])}</h3>
           ${v['住所'] ? `<p>${esc(v['住所'])}</p>` : ''}
           ${v['アクセス案内'] ? `<p class="pre">${esc(v['アクセス案内'])}</p>` : ''}
         </div>
